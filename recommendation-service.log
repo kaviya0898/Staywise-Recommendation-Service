@@ -1,0 +1,84 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------< com.staywise:Recommendation-Service >-----------------
+[INFO] Building  0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:4.0.6:run (default-cli) > test-compile @ Recommendation-Service >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ Recommendation-Service ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ Recommendation-Service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ Recommendation-Service ---
+[INFO] skip non existing resourceDirectory C:\Users\kaviy\Downloads\Recommendation-Service\Recommendation-Service\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ Recommendation-Service ---
+[INFO] Recompiling the module because of added or removed source files.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target\test-classes
+[INFO] 
+[INFO] <<< spring-boot:4.0.6:run (default-cli) < test-compile @ Recommendation-Service <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:4.0.6:run (default-cli) @ Recommendation-Service ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.6)
+
+2026-10-19T12:28:22.049+05:30  INFO 9444 --- [Recommendation-Service] [  restartedMain] c.s.R.RecommendationServiceApplication   : Starting RecommendationServiceApplication using Java 19 with PID 9444 (C:\Users\kaviy\Downloads\Recommendation-Service\Recommendation-Service\target\classes started by kaviy in C:\Users\kaviy\Downloads\Recommendation-Service\Recommendation-Service)
+2026-10-19T12:28:22.049+05:30  INFO 9444 --- [Recommendation-Service] [  restartedMain] c.s.R.RecommendationServiceApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-10-19T12:28:22.180+05:30  INFO 9444 --- [Recommendation-Service] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-10-19T12:28:22.180+05:30  INFO 9444 --- [Recommendation-Service] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-10-19T12:28:25.520+05:30  INFO 9444 --- [Recommendation-Service] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-10-19T12:28:25.525+05:30  INFO 9444 --- [Recommendation-Service] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-10-19T12:28:25.922+05:30  INFO 9444 --- [Recommendation-Service] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 376 ms. Found 1 JPA repository interface.
+2026-10-19T12:28:25.960+05:30  INFO 9444 --- [Recommendation-Service] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-10-19T12:28:25.962+05:30  INFO 9444 --- [Recommendation-Service] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-10-19T12:28:25.995+05:30  INFO 9444 --- [Recommendation-Service] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.staywise.Recommendation_Service.repository.GeocodedLocationRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-10-19T12:28:25.995+05:30  INFO 9444 --- [Recommendation-Service] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 12 ms. Found 0 Redis repository interfaces.
+2026-10-19T12:28:26.955+05:30  INFO 9444 --- [Recommendation-Service] [  restartedMain] o.s.cloud.context.scope.GenericScope     : BeanFactory id=249f52f4-149a-31e4-85a6-d689fd2b0fe9
+2026-10-19T12:28:30.079+05:30  INFO 9444 --- [Recommendation-Service] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-10-19T12:28:30.117+05:30  INFO 9444 --- [Recommendation-Service] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-10-19T12:28:30.121+05:30  INFO 9444 --- [Recommendation-Service] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-10-19T12:28:30.306+05:30  INFO 9444 --- [Recommendation-Service] [  restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 8121 ms
+2026-10-19T12:28:31.291+05:30  WARN 9444 --- [Recommendation-Service] [  restartedMain] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/hibernate/autoconfigure/HibernateJpaConfiguration.class]: Failed to initialize dependency 'inMemoryDatabaseShutdownExecutor' of LoadTimeWeaverAware bean 'entityManagerFactory': Error creating bean with name 'inMemoryDatabaseShutdownExecutor' defined in class path resource [org/springframework/boot/devtools/autoconfigure/DevToolsDataSourceAutoConfiguration.class]: Unsatisfied dependency expressed through method 'inMemoryDatabaseShutdownExecutor' parameter 0: Error creating bean with name 'dataSource' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/DataSourceConfiguration$Hikari.class]: Failed to instantiate [com.zaxxer.hikari.HikariDataSource]: Factory method 'dataSource' threw exception with message: Failed to determine a suitable driver class
+2026-10-19T12:28:31.306+05:30  INFO 9444 --- [Recommendation-Service] [  restartedMain] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2026-10-19T12:28:31.354+05:30  INFO 9444 --- [Recommendation-Service] [  restartedMain] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-10-19T12:28:31.407+05:30 ERROR 9444 --- [Recommendation-Service] [  restartedMain] o.s.b.d.LoggingFailureAnalysisReporter   : 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Failed to configure a DataSource: 'url' attribute is not specified and no embedded datasource could be configured.
+
+Reason: Failed to determine a suitable driver class
+
+
+Action:
+
+Consider the following:
+	If you want an embedded database (H2, HSQL or Derby), please put it on the classpath.
+	If you have database settings to be loaded from a particular profile you may need to activate it (no profiles are currently active).
+
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  43.632 s
+[INFO] Finished at: 2026-10-19T12:28:31+05:30
+[INFO] ------------------------------------------------------------------------

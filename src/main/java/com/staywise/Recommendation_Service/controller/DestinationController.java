@@ -20,9 +20,18 @@ public class DestinationController {
     private final DestinationService destinationService;
 
     @PostMapping("/destination")
-    public ResponseEntity<ApiResponse<List<DestinationDto>>> getDestination(@RequestHeader("X-User-Id") String userId, @RequestParam("searchText") String searchText)
-    {
-        List<DestinationDto> destinationList=destinationService.getLocations(searchText);
-        return ResponseEntity.status(HttpStatus.OK).body(new ApiResponse<>("Matched destination or area",destinationList,HttpStatus.OK.value()));
+    public ResponseEntity<ApiResponse<List<DestinationDto>>> getDestination(
+            @RequestHeader("X-User-Id") String userId,
+            @RequestParam("searchText") String searchText) {
+
+        List<DestinationDto> destinations = destinationService.findExistingDestination(searchText);
+
+        if (destinations.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(new ApiResponse<>("Destination not found", null, HttpStatus.NOT_FOUND.value()));
+        }
+
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(new ApiResponse<>("Matched destination or area", destinations, HttpStatus.OK.value()));
     }
 }

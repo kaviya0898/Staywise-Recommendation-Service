@@ -1,7 +1,8 @@
 package com.staywise.Recommendation_Service.controller;
 
 import com.staywise.Recommendation_Service.dto.MasterDataResponse;
-import com.staywise.Recommendation_Service.enums.ModeOfTransport;
+import com.staywise.Recommendation_Service.enums.RankingFactor;
+import com.staywise.common.dto.enums.ModeOfTransport;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -37,6 +38,12 @@ public class MasterDataController {
     public List<MasterDataResponse> getTransport()
     {
         return getMasterData(ModeOfTransport.values());
+    }
+
+    @GetMapping("/ranking")
+    public List<MasterDataResponse> getRanking()
+    {
+        return getMasterData(RankingFactor.values());
     }
 
 }
