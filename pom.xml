@@ -78,7 +78,7 @@
 		<dependency>
 			<groupId>com.staywise</groupId>
 			<artifactId>staywise-common</artifactId>
-			<version>1.19-SNAPSHOT</version>
+			<version>1.23-SNAPSHOT</version>
 		</dependency>
 		<dependency>
 			<groupId>com.google.maps</groupId>

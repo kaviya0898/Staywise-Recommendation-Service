@@ -17,8 +17,8 @@ public class HashedGeocode {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
-    private Long addressId;
+    @Column(name = "address_hash_id")
+    private Long addressHashId;
 
     @Column(name = "address_hash", nullable = false, unique = true, length = 64)
     private String addressHash;

@@ -13,8 +13,11 @@ import java.util.Optional;
 public interface HashedGeocodeRepository extends JpaRepository<HashedGeocode, Long> {
 
     @Query("""
-    SELECT h.latitude AS latitude,
-           h.longitude AS longitude
+    SELECT
+     h.id AS addressHashId,
+     h.addressHash AS addressHash,
+     h.latitude AS latitude,
+     h.longitude AS longitude
     FROM HashedGeocode h
     WHERE h.addressHash IN :addressHashes
 """)

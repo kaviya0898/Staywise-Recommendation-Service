@@ -19,8 +19,8 @@ import java.util.Optional;
 public class DestinationService {
 
     private final GeocodedLocationRepository geocodedLocationRepository;
-    // Inject the interface. Spring will inject GoogleMapsLocationProvider since it implements LocationProvider
-    private final LocationProvider locationProvider;
+    // Inject the router — it tries OSM first and falls back to Google Maps on error
+    private final LocationProviderRouter locationProviderRouter;
 
     /**
      * Looks up existing destinations in the database using a case-insensitive,
@@ -66,10 +66,10 @@ public class DestinationService {
             return Optional.empty();
         }
 
-        log.info("Geocoding location '{}' via Google Maps.", searchText);
+        log.info("Geocoding location '{}' (OSM first, Google Maps fallback).", searchText);
 
         try {
-            GeoCodedLocationdto geoResult = locationProvider.getLocation(searchText);
+            GeoCodedLocationdto geoResult = locationProviderRouter.getLocation(searchText);
 
             if (geoResult == null) {
                 log.info("Google Maps returned no results for '{}'", searchText);

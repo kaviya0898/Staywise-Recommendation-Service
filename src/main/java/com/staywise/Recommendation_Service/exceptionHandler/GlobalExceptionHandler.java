@@ -65,6 +65,28 @@ public class GlobalExceptionHandler {
     }
 
     /**
+     * Handles the case where NO location provider could geocode an address
+     * (all providers failed or returned no match). This is a legitimate
+     * "we don't know this location" outcome — not an internal error —
+     * so it maps to 404 NOT_FOUND with a clear message.
+     */
+    @ExceptionHandler(GeocodingException.class)
+    public ResponseEntity<ErrorResponse> handleGeocodingException(GeocodingException ex) {
+        log.warn("Geocoding failed for address '{}': no provider found a match. Cause: {}",
+                ex.getAddress(), ex.getMessage());
+
+        ErrorResponse body = new ErrorResponse(
+                LocalDateTime.now(),
+                HttpStatus.NOT_FOUND.value(),
+                "Location not found",
+                "Could not geocode address '" + ex.getAddress()
+                        + "'. No location provider returned a match.",
+                null
+        );
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
+    }
+
+    /**
      * Catch-all for any unexpected exception.
      */
     @ExceptionHandler(Exception.class)

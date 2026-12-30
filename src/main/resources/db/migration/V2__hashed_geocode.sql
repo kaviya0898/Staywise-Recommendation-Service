@@ -1,5 +1,5 @@
 CREATE TABLE geocoded_location (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    address_hash_id BIGINT AUTO_INCREMENT PRIMARY KEY,
     address_hash VARCHAR(64) NOT NULL,
     latitude DOUBLE NOT NULL,
     longitude DOUBLE NOT NULL,
