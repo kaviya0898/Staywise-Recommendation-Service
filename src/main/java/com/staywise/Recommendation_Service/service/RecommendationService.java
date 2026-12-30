@@ -31,7 +31,7 @@ public class RecommendationService {
     private final ProximityClient proximityClient;
 
     @Transactional
-    public void generateRecommendations(RecommendationRequestDto recommendationRequestDto) {
+    public List<ProximityAmenityResponse> generateRecommendations(RecommendationRequestDto recommendationRequestDto) {
 
         log.info("generateRecommendations started. propertiesProvided={}, addressesCount={}",
                 recommendationRequestDto.properties() != null
@@ -64,7 +64,7 @@ public class RecommendationService {
                             ? 0 : proximityAmenityResponse.size());
             log.debug("CASE 1: Proximity result = {}", proximityAmenityResponse);
 
-            return;
+            return proximityAmenityResponse;
         }
 
         log.info("CASE 2: Addresses provided, addresses={}",
@@ -197,5 +197,7 @@ public class RecommendationService {
         log.debug("Step 7: Proximity result = {}", proximityAmenityResponse);
 
         log.info("generateRecommendations completed successfully.");
+
+        return proximityAmenityResponse;
     }
 }
